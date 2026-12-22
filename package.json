@@ -1,0 +1,66 @@
+{
+	"name": "@fanowl/n8n-nodes-fanowl",
+	"version": "0.1.0",
+	"description": "Official n8n node for FanOwl: public social media data (profiles, posts, comments, search, transcripts and ad libraries) from TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads and Bluesky.",
+	"license": "MIT",
+	"homepage": "https://fanowl.dev",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"fanowl",
+		"social media api",
+		"tiktok",
+		"instagram",
+		"youtube",
+		"transcript",
+		"ad library"
+	],
+	"author": {
+		"name": "FanOwl",
+		"email": "hello@fanowl.dev",
+		"url": "https://fanowl.dev"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fanowl/n8n-nodes-fanowl.git"
+	},
+	"bugs": {
+		"url": "https://github.com/fanowl/n8n-nodes-fanowl/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "node --test test/*.test.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/FanOwlApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/FanOwl/FanOwl.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.7.3",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

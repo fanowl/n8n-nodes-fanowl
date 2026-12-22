@@ -1,0 +1,75 @@
+{
+  "name": "FanOwl: transcripts of the latest videos of a YouTube channel",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "0f1c2a10-0000-4000-8000-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "youtube",
+        "operation": "getVideos",
+        "handle": "@n8n-io",
+        "limit": 3,
+        "options": {}
+      },
+      "id": "0f1c2a10-0000-4000-8000-000000000002",
+      "name": "Get Videos",
+      "type": "@fanowl/n8n-nodes-fanowl.fanOwl",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "youtube",
+        "operation": "getTranscript",
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "id": "0f1c2a10-0000-4000-8000-000000000003",
+      "name": "Get Transcript",
+      "type": "@fanowl/n8n-nodes-fanowl.fanOwl",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Get Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Videos": {
+      "main": [
+        [
+          {
+            "node": "Get Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "active": false
+}
