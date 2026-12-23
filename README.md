@@ -12,6 +12,8 @@ This is the official n8n community node for [FanOwl](https://fanowl.dev). It get
 
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. In n8n, go to **Settings → Community Nodes → Install** and enter `@fanowl/n8n-nodes-fanowl`.
 
+If you do not see the **Install** button, start n8n with the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true`: n8n 3 turns off community nodes that n8n has not verified yet by default.
+
 ## Credentials
 
 1. Create an API key in the [FanOwl dashboard](https://fanowl.dev/app). New accounts get 100 free credits, no card needed.
@@ -83,7 +85,7 @@ Example workflow, ready to import: [transcripts of the latest videos of a YouTub
 
 ## Compatibility
 
-Tested with n8n 3.7.4.
+Tested with n8n 3.7.5.
 
 ## Resources
 
