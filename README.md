@@ -76,6 +76,7 @@ The node can also be used as a tool by n8n AI agents.
 - **Simplify**: on by default, returns up to 10 useful fields per item. Turn it off to get the full response.
 - **Credits**: each operation costs credits ([pricing](https://fanowl.dev/pricing)). Failed and empty requests cost 0. Set **Options → Max Credits** to cap what each request may spend.
 - **Transcripts**: choose text, SRT, WebVTT or timed segments. Where the operation offers AI transcription, it costs extra credits per minute of audio.
+- **Instagram lists**: Instagram hides some fields, such as dates and likes, from visitors without an account, so they come as `null` in **Get Posts** and **Get Reels**. Use **Get Post** with the URL of each item to get more of them.
 - **No data**: when a profile is private or has nothing to return, a single-item operation adds a `status` field to the simplified output, and a list returns no items.
 
 Example workflow, ready to import: [transcripts of the latest videos of a YouTube channel](examples/youtube-channel-transcripts.json).

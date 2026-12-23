@@ -175,6 +175,17 @@ test('returns transcripts in the chosen format', async () => {
 	assert.equal(rows[0].content, '1\n00:00');
 });
 
+test('gives dates as ISO 8601 and fills in the URL of a transcript', async () => {
+	const at = async (key, item) => (await run(key, {}, () => item)).rows[0];
+	assert.equal((await at('threads:getPosts', { posts: [{ taken_at: 1797537498 }] })).createdAt, '2026-12-17T19:58:18.000Z');
+	const x = await at('x:getProfile', { core: { created_at: 'Wed Dec 19 20:20:32 +0000 2007' } });
+	assert.equal(x.createdAt, '2007-12-19T20:20:32.000Z');
+	const tiktok = await at('tiktok:getVideos', { aweme_list: [{ create_time_utc: '2026-12-23T06:36:25.000Z' }] });
+	assert.equal(tiktok.createdAt, '2026-12-23T06:36:25.000Z');
+	const transcript = await run('x:getTranscript', { url: 'https://x.com/a/status/1' }, () => ({ formatted: { content: 'hi' } }));
+	assert.equal(transcript.rows[0].url, 'https://x.com/a/status/1');
+});
+
 test('says when the answer is empty or private', async () => {
 	const { rows } = await run('tiktok:getProfile', {}, () => ({
 		user: {},

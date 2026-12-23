@@ -24,9 +24,23 @@ function pick(source: unknown, paths: string): unknown {
 	return null;
 }
 
+/** Platforms give dates as Unix seconds, "Wed Dec 19 20:20:32 +0000 2007" or ISO 8601: always ISO. */
+function toIsoDate(value: unknown): unknown {
+	const date =
+		typeof value === 'number'
+			? new Date(value * 1000)
+			: typeof value === 'string' && /^[A-Z][a-z]{2} [A-Z][a-z]{2} \d/.test(value)
+				? new Date(value)
+				: undefined;
+	return date && !Number.isNaN(date.getTime()) ? date.toISOString() : value;
+}
+
 function simplify(source: IDataObject, map: SimplifyMap): IDataObject {
 	const out: IDataObject = {};
-	for (const [key, paths] of Object.entries(map)) out[key] = pick(source, paths) as IDataObject;
+	for (const [key, paths] of Object.entries(map)) {
+		const value = pick(source, paths);
+		out[key] = (key.endsWith('At') ? toIsoDate(value) : value) as IDataObject;
+	}
 	return out;
 }
 
@@ -125,6 +139,8 @@ export async function runOperation(this: IExecuteFunctions, i: number): Promise<
 		const response = await apiRequest.call(this, operation.path, qs, i);
 		const status = pick(response, '_meta.status');
 		const row = shape(response);
+		// Some transcript responses leave out the URL that was asked for.
+		if (map && operation.transcript) row.url ??= qs.url;
 		// "empty" and "private" are free answers without data: say so in the simplified output.
 		return [map && status && status !== 'ok' ? { ...row, status: status as string } : row];
 	}
