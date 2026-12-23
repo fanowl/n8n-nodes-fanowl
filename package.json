@@ -1,6 +1,6 @@
 {
 	"name": "@fanowl/n8n-nodes-fanowl",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Official n8n node for FanOwl: public social media data (profiles, posts, comments, search, transcripts and ad libraries) from TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads and Bluesky.",
 	"license": "MIT",
 	"homepage": "https://fanowl.dev",
